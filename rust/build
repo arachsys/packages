@@ -2,11 +2,11 @@ require python rust
 
 check() {
   url https://github.com/rust-lang/rust/tags
-  match version 1.100.0 'tags/([0-9.]+)\.tar'
+  match version 1.100.1 'tags/([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://static.rust-lang.org/dist/rustc-1.100.0-src.tar.gz
+  unpack https://static.rust-lang.org/dist/rustc-1.100.1-src.tar.gz
   apply curl.diff       # must patch vendor/curl-sys-*
   apply home.diff       # must patch vendor/home-*, tools/cargo/crates/home
   apply libexec.diff
@@ -15,7 +15,7 @@ prepare() {
   apply target.diff
   apply vendor.diff
   apply version.diff
-  tree 57c1cd4b77cd8ed92fd2c3253504014e40221b5ed0c934b9be349170bdad5d40
+  tree bac086245f0cce79f25ff1fa3f5050796e32e41d75d44b272bf6345f5fc2cfe2
 }
 
 build() {
