@@ -2,13 +2,13 @@ require bison flex
 
 check() {
   url https://bird.nic.cz/get-bird/
-  match version 2.20.0 'bird-(2\.[0-9.]+)\.tar'
+  match version 2.20.1 'bird-(2\.[0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://bird.nic.cz/download/bird-2.20.0.tar.gz
+  unpack https://bird.nic.cz/download/bird-2.20.1.tar.gz
   apply history.diff
-  tree 711b86581d1e1bf951a58a9766ade6cded98c06537fa1c5c3314963c52aca256
+  tree b6ee7b7b15350af1de5feda3d765e2a0e1fb2ea807d39c2ede43344df65d06f8
 }
 
 build() {
