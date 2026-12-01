@@ -2,14 +2,14 @@ require go
 
 check() {
   url https://github.com/filosottile/age/tags
-  match version 1.3.2 'tags/v([0-9.]+)\.tar'
+  match version 1.4.0 'tags/v([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack age-1.3.2.tar.gz \
-    https://github.com/filosottile/age/archive/refs/tags/v1.3.2.tar.gz
+  unpack age-1.4.0.tar.gz \
+    https://github.com/filosottile/age/archive/refs/tags/v1.4.0.tar.gz
   go mod vendor
-  tree 9b4b3b7b7fc7a769ca42a75f8b912e5de726a9c398727ecd927a4b1c687c1d75
+  tree cab177ea1f922149fc79dd46cb872cc3c023f1d2d3937054e2d57e109d6238b7
 }
 
 build() {
