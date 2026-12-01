@@ -2,15 +2,15 @@ require libedit python
 
 check() {
   url https://github.com/llvm/llvm-project/tags
-  match llvm 23.1.6 'llvmorg-([0-9.]+)\.tar'
+  match llvm 23.1.7 'llvmorg-([0-9.]+)\.tar'
 
   url https://github.com/Kitware/CMake/tags
   match cmake 4.5.1 'tags/v([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack llvm-23.1.6.tar.gz \
-    https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-23.1.6.tar.gz
+  unpack llvm-23.1.7.tar.gz \
+    https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-23.1.7.tar.gz
   unpack -d cmake \
     https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1.tar.gz
   apply cmake.diff
@@ -23,7 +23,7 @@ prepare() {
   apply sanitizer.diff
   apply ssp.diff
   apply tools.diff
-  tree 5d25abff7cf9a98c71485907f5aecc2ea1f2a3f8e7aed60e85bc75610f529b75
+  tree db8ab765fc04b60654d901a008fd28fcb799168f4c885126e2e20b183a1113b1
 }
 
 build() {
