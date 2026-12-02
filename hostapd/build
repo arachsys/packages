@@ -2,14 +2,14 @@ require libnl-tiny
 
 check() {
   url https://w1.fi/releases/
-  match version 2.12 'hostapd-([0-9.]+)\.tar'
+  match version 2.12.1 'hostapd-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://w1.fi/releases/hostapd-2.12.tar.gz
+  unpack https://w1.fi/releases/hostapd-2.12.1.tar.gz
   apply libnl.diff
   apply tidy.diff
-  tree 31bd88370c987c360a6c2c8e65b17823894433e17edd8492175f7d13b7604c9e
+  tree 84e1e3b9ef65135ae1c6bb075a4429fa46cbc5ccb5efe1cb019884e4bc7def54
 }
 
 build() {
