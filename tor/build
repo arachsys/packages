@@ -2,14 +2,14 @@ require libevent
 
 check() {
   url https://dist.torproject.org/
-  match version 0.4.9.17 'tor-([0-9.]+)\.tar'
+  match version 0.4.9.18 'tor-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://dist.torproject.org/tor-0.4.9.17.tar.gz
+  unpack https://dist.torproject.org/tor-0.4.9.18.tar.gz
   apply cosmetic.diff
   apply config.diff
-  tree decc8e70d4cc98ee80a93569ad449ebad2f04d31d79ed59f4fa1f47de2816941
+  tree b5e26cdab9b03aeab0dba784e961bcf20d6510420179342629709440950f344f
 }
 
 build() {
