@@ -2,12 +2,12 @@ require m4
 
 check() {
   url https://github.com/westes/flex/tags
-  match version 2.7.15 'tags/v([0-9.]+)\.tar'
+  match version 2.7.17 'tags/v([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://github.com/westes/flex/releases/download/v2.7.15/flex-2.7.15.tar.gz
-  tree b9b5f200620922904175938fac1c13429f37adc27d4960e3b10ab303cfe0a9ac
+  unpack https://github.com/westes/flex/releases/download/v2.7.17/flex-2.7.17.tar.gz
+  tree c2feef55c451dddb63c1c587312aae36368501482993c801502b04f354399cc7
 }
 
 build() {
