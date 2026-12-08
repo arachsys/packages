@@ -3,14 +3,14 @@ require go
 
 check() {
   url https://golang.org/dl/
-  match version 1.27.4 'go([0-9.]+)\.src\.tar'
+  match version 1.27.5 'go([0-9.]+)\.src\.tar'
 }
 
 prepare() {
-  unpack https://golang.org/dl/go1.27.4.src.tar.gz
+  unpack https://golang.org/dl/go1.27.5.src.tar.gz
   apply fmt.diff
   apply paths.diff
-  tree 80e02f067078f46d3e3c678f8e7d9e12188080130fd1b327448439e15af5b111
+  tree ed692f11463d6a58fafb5071c22f79f5820d1f0aac255f57f116c198d73c8eef
 }
 
 build() {
