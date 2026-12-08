@@ -1,12 +1,11 @@
 check() {
   url https://fping.org/dist/
-  match version 5.5 'fping-([0-9.]+)\.tar'
+  match version 5.6 'fping-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://fping.org/dist/fping-5.5.tar.gz
-  apply sigint.diff
-  tree debb1cca43c548e034f3e0edacbc2a21d48ca2d3b0c1c391f5c5c6f449bcf4b0
+  unpack https://fping.org/dist/fping-5.6.tar.gz
+  tree 6c74ad2bc62ebede0001ea94fa22e50f604a0638441042a0f92878efd9201ae6
 }
 
 build() {
