@@ -2,12 +2,12 @@ require expat
 
 check() {
   url https://nlnetlabs.nl/downloads/unbound/
-  match version 1.26.2 'unbound-([0-9.]+)\.tar'
+  match version 1.26.3 'unbound-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://nlnetlabs.nl/downloads/unbound/unbound-1.26.2.tar.gz
-  tree c082028b8650a3e67f837e1854aa2e9a5ef58b01644b8db7213fa4426e0ac7d7
+  unpack https://nlnetlabs.nl/downloads/unbound/unbound-1.26.3.tar.gz
+  tree 6b1a144123aa141866a20776edd4b65b95419a566e7dc90dbaee40cfcd6d1712
 }
 
 build() {
