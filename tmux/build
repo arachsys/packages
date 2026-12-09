@@ -2,12 +2,12 @@ require bison libevent
 
 check() {
   url https://github.com/tmux/tmux/tags
-  match version 3.8 'tags/([0-9.]+[a-z]?)\.tar'
+  match version 3.8a 'tags/([0-9.]+[a-z]?)\.tar'
 }
 
 prepare() {
-  unpack https://github.com/tmux/tmux/releases/download/3.8/tmux-3.8.tar.gz
-  tree 49103aed0747ac10e00cb5aded7f53c323e79a2db98216fee4888cd36a3238b8
+  unpack https://github.com/tmux/tmux/releases/download/3.8a/tmux-3.8a.tar.gz
+  tree 23433c338d4e6f154d034e33678485e0f7fe17be5c6f901969be14d998229509
 }
 
 build() {
