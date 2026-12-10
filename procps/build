@@ -1,13 +1,13 @@
 check() {
   url https://sourceforge.net/projects/procps-ng/files/Production/
-  match version 4.0.7 'procps-ng-([0-9.]+)\.tar'
+  match version 4.0.8 'procps-ng-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://downloads.sourceforge.net/project/procps-ng/Production/procps-ng-4.0.7.tar.xz
+  unpack https://downloads.sourceforge.net/project/procps-ng/Production/procps-ng-4.0.8.tar.xz
   apply cosmetic.diff
   apply pidns.diff
-  tree 1a8cd9d750035ec8dc4c7d7da7b3e93dfe8baaa1b3d525105457098a2fbaee62
+  tree 176b2b681c1fcb7e34610f9a29b48611253255ece385771db9e028088866fd3c
 }
 
 build() {
