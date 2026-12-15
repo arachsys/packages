@@ -1,11 +1,11 @@
 check() {
   url https://github.com/pcre2project/pcre2/tags
-  match version 10.49 'tags/pcre2-([0-9.]+)\.tar'
+  match version 10.50 'tags/pcre2-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://github.com/pcre2project/pcre2/releases/download/pcre2-10.49/pcre2-10.49.tar.gz
-  tree 53c9d6a19fbea2ee3800a515496f8bfa46349c71faf655dc2297d08e1775f84e
+  unpack https://github.com/pcre2project/pcre2/releases/download/pcre2-10.50/pcre2-10.50.tar.gz
+  tree 021033e9757130033ef4c6cd180c6f3f9de1a0987c127a3da6696ca27ce02a58
 }
 
 build() {
