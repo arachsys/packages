@@ -1,11 +1,11 @@
 check() {
   url https://{,mirrorservice.org/sites/}ftp.gnu.org/gnu/nano/
-  match version 9.3 'nano-([0-9.]+)\.tar'
+  match version 9.4 'nano-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://ftp.gnu.org/gnu/nano/nano-9.3.tar.xz
-  tree 8160d30fbf1c58d83da2c5d95ef1298c3add99c7196ec26a48b61e9020f426ab
+  unpack https://ftp.gnu.org/gnu/nano/nano-9.4.tar.xz
+  tree 77e6789b78f69d6dff7ffd9a1844231ad546af3a94cf4a64e02859e2ca319d5e
 }
 
 build() {
