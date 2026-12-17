@@ -1,18 +1,19 @@
 diff --git a/ui/curses.c b/ui/curses.c
-index 1c41c467..b659ae1b 100644
+index bc2498e3..8aa0f019 100644
 --- a/ui/curses.c
 +++ b/ui/curses.c
-@@ -696,8 +696,7 @@ void mtr_curses_redraw(
+@@ -912,8 +912,8 @@ void mtr_curses_redraw(
  
      move(0, 0);
      attron(A_BOLD);
--    snprintf(buf, sizeof(buf), "%s%s%s", "My traceroute  [v",
--             PACKAGE_VERSION, "]");
-+    snprintf(buf, sizeof(buf), "My Traceroute %s", PACKAGE_VERSION);
+-    snprintf(buf, sizeof(buf), "My traceroute on %s  [v%s] %s",
+-             ctl->LocalHostname, PACKAGE_VERSION,
++    snprintf(buf, sizeof(buf), "My Traceroute %s: %s %s",
++             PACKAGE_VERSION, ctl->LocalHostname,
+              probe_protocol_name(ctl->mtrtype));
      pwcenter(buf);
      attroff(A_BOLD);
- 
-@@ -727,7 +726,7 @@ void mtr_curses_redraw(
+@@ -944,7 +944,7 @@ void mtr_curses_redraw(
          attroff(A_BOLD);
          printw("rder of fields   ");
          attron(A_BOLD);
@@ -21,7 +22,7 @@ index 1c41c467..b659ae1b 100644
          attroff(A_BOLD);
          printw("uit\n");
      }
-@@ -746,7 +745,8 @@ void mtr_curses_redraw(
+@@ -963,7 +963,8 @@ void mtr_curses_redraw(
              hd_len += data_fields[j].length;
          }
          attron(A_BOLD);
@@ -31,25 +32,12 @@ index 1c41c467..b659ae1b 100644
          mvprintw(rowstat - 1, maxx - hd_len - 1, "%s", buf);
          mvprintw(rowstat - 2, maxx - hd_len - 1,
                   "   Packets               Pings");
-diff --git a/ui/mtr.c b/ui/mtr.c
-index 49e9f9f1..ac11fb13 100644
---- a/ui/mtr.c
-+++ b/ui/mtr.c
-@@ -67,7 +67,7 @@ char *myname;
- const struct fields data_fields[MAXFLD] = {
-     /* key, Remark, Header, Format, Width, CallBackFunc */
-     {' ', "<sp>: Space between fields", " ", " ", 1, &net_drop},
--    {'L', "L: Loss Ratio", "Loss%", " %4.1f%%", 6, &net_loss},
-+    {'L', "L: Loss Ratio", "Loss%", " %5.1f%%", 7, &net_loss},
-     {'D', "D: Dropped Packets", "Drop", " %4d", 5, &net_drop},
-     {'R', "R: Received Packets", "Rcv", " %5d", 6, &net_returned},
-     {'S', "S: Sent Packets", "Snt", " %5d", 6, &net_xmit},
 diff --git a/ui/report.c b/ui/report.c
-index 61f2c74b..f2494ed2 100644
+index c8c7dde6..b11be9b3 100644
 --- a/ui/report.c
 +++ b/ui/report.c
-@@ -128,9 +128,9 @@ void report_close(
-                 len_tmp += 2;   /* align header: AS */
+@@ -199,9 +199,9 @@ void report_close(
+             len_hosts++;        /* space */
          }
      }
 -    snprintf(fmt, sizeof(fmt), "HOST: %%-%ds", len_tmp);
@@ -59,4 +47,4 @@ index 61f2c74b..f2494ed2 100644
 +    snprintf(fmt, sizeof(fmt), "Host: %%-%zus", len_hosts);
  #endif
      snprintf(buf, sizeof(buf), fmt, ctl->LocalHostname);
-     len = ctl->reportwide ? strlen(buf) : len_hosts;
+     len = ctl->reportwide ? strlen(buf) : stat_start;
