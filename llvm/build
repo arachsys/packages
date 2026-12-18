@@ -5,14 +5,14 @@ check() {
   match llvm 23.1.8 'llvmorg-([0-9.]+)\.tar'
 
   url https://github.com/Kitware/CMake/tags
-  match cmake 4.5.1 'tags/v([0-9.]+)\.tar'
+  match cmake 4.5.2 'tags/v([0-9.]+)\.tar'
 }
 
 prepare() {
   unpack llvm-23.1.8.tar.gz \
     https://github.com/llvm/llvm-project/archive/refs/tags/llvmorg-23.1.8.tar.gz
   unpack -d cmake \
-    https://github.com/Kitware/CMake/releases/download/v4.5.1/cmake-4.5.1.tar.gz
+    https://github.com/Kitware/CMake/releases/download/v4.5.2/cmake-4.5.2.tar.gz
   apply cmake.diff
   apply config.diff
   apply distro.diff
@@ -23,7 +23,7 @@ prepare() {
   apply sanitizer.diff
   apply ssp.diff
   apply tools.diff
-  tree d8aefb33bf21bcdeb69ac3a4f9c646586ea9507fc5e5e2b5fd34baf9aa4309b2
+  tree 3d0d9e896f35fa47975f60e3efa89d3bff33a1f543813592bf3eb8baa3ae44a4
 }
 
 build() {
