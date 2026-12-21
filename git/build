@@ -1,13 +1,13 @@
 check() {
   url https://www.kernel.org/pub/software/scm/git/
-  match version 2.56.1 'git-([0-9.]+)\.tar'
+  match version 2.98.0 'git-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://www.kernel.org/pub/software/scm/git/git-2.56.1.tar.xz
+  unpack https://www.kernel.org/pub/software/scm/git/git-2.98.0.tar.xz
   apply filter-branch.diff
   apply usage.diff
-  tree 4a4a9d740e402fec52a79f8d547de729c2703aeee9581cec42525d1e4a531e2b
+  tree e1f7a9f554f02d3f0b3581861dc07af142965847d4623d47fce1303317d5da38
 }
 
 build() {
