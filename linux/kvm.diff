@@ -1,8 +1,8 @@
 diff --git a/arch/x86/kvm/svm/svm.c b/arch/x86/kvm/svm/svm.c
-index e02a38da..479e57be 100644
+index 2dd05cd6..1b45a2ba 100644
 --- a/arch/x86/kvm/svm/svm.c
 +++ b/arch/x86/kvm/svm/svm.c
-@@ -487,12 +487,12 @@ static bool __kvm_is_svm_supported(void)
+@@ -495,12 +495,12 @@ static bool __kvm_is_svm_supported(void)
  
  	if (c->x86_vendor != X86_VENDOR_AMD &&
  	    c->x86_vendor != X86_VENDOR_HYGON) {
@@ -18,10 +18,10 @@ index e02a38da..479e57be 100644
  	}
  
 diff --git a/arch/x86/kvm/vmx/vmx.c b/arch/x86/kvm/vmx/vmx.c
-index b9103de0..c2fc2c82 100644
+index af52568b..e24caa02 100644
 --- a/arch/x86/kvm/vmx/vmx.c
 +++ b/arch/x86/kvm/vmx/vmx.c
-@@ -2890,7 +2890,7 @@ static bool __kvm_is_vmx_supported(void)
+@@ -2951,7 +2951,7 @@ static bool __kvm_is_vmx_supported(void)
  	int cpu = smp_processor_id();
  
  	if (!(cpuid_ecx(1) & feature_bit(VMX))) {

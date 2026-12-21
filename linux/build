@@ -1,10 +1,10 @@
 check() {
   url https://www.kernel.org/
-  match linux 7.3.10 'linux-([0-9.]+)\.tar'
+  match linux 7.4 'linux-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.3.10.tar.xz
+  unpack https://www.kernel.org/pub/linux/kernel/v7.x/linux-7.4.tar.xz
   apply ifb.diff
   apply kvm.diff
   apply llvm.diff
@@ -17,7 +17,7 @@ prepare() {
     -e '1s:^#!/bin/env  *\([^ =][^ =]*\)\( \|$\):#!/bin/\1\2:' \
     -i {} +
 
-  tree 82713afdee438bd4d3937e2a244ebbc769f2980c444e328987f6ba94fcae69fe
+  tree ff0ec66063139f88c64d9d7e18ac2bcb3df38bc39a6f13eb91888a1447948fc9
 }
 
 build() {

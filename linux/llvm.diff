@@ -1,8 +1,8 @@
 diff --git a/Makefile b/Makefile
-index 73e7bac7..8892d91c 100644
+index 18847727..4160cf37 100644
 --- a/Makefile
 +++ b/Makefile
-@@ -445,6 +445,9 @@ HOST_LFS_CFLAGS := $(shell getconf LFS_CFLAGS 2>/dev/null)
+@@ -446,6 +446,9 @@ HOST_LFS_CFLAGS := $(shell getconf LFS_CFLAGS 2>/dev/null)
  HOST_LFS_LDFLAGS := $(shell getconf LFS_LDFLAGS 2>/dev/null)
  HOST_LFS_LIBS := $(shell getconf LFS_LIBS 2>/dev/null)
  

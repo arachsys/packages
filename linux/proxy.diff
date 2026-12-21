@@ -1,14 +1,14 @@
 diff --git a/net/core/neighbour.c b/net/core/neighbour.c
-index 5d921601..a1ec644e 100644
+index ae2db391..62661440 100644
 --- a/net/core/neighbour.c
 +++ b/net/core/neighbour.c
-@@ -471,7 +471,8 @@ static int __neigh_ifdown(struct neigh_table *tbl, struct net_device *dev,
+@@ -478,7 +478,8 @@ static int __neigh_ifdown(struct neigh_table *tbl, struct net_device *dev,
  	}
  	spin_unlock_bh(&tbl->lock);
  
 -	pneigh_ifdown(tbl, dev, skip_perm);
 +	if (!skip_perm)
 +		pneigh_ifdown(tbl, dev, skip_perm);
- 	pneigh_queue_purge(&tbl->proxy_queue, dev ? dev_net(dev) : NULL,
- 			   tbl->family);
+ 	pneigh_queue_purge(&tbl->proxy_queue, tbl->family);
  	if (skb_queue_empty_lockless(&tbl->proxy_queue))
+ 		timer_delete_sync(&tbl->proxy_timer);
