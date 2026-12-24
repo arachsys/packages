@@ -1,12 +1,12 @@
 check() {
   url https://{,mirrorservice.org/sites/}ftp.gnu.org/gnu/coreutils/
-  match version 9.12 'coreutils-([0-9.]+)\.tar'
+  match version 9.13 'coreutils-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://ftp.gnu.org/gnu/coreutils/coreutils-9.12.tar.xz
+  unpack https://ftp.gnu.org/gnu/coreutils/coreutils-9.13.tar.xz
   apply fmt.diff
-  tree db974cae91157b184f3a0ded0c169f5cfa54fdd91cd018126666db45dfee2a91
+  tree 593c476ddd78bb19c8622678635f6e1efda9f3946f049e7fc7b619c7a71fa25a
 }
 
 build() {
