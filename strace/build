@@ -1,11 +1,11 @@
 check() {
   url https://github.com/strace/strace/tags
-  match version 7.3 'tags/v([0-9.]+)\.tar'
+  match version 7.4 'tags/v([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://strace.io/files/7.3/strace-7.3.tar.xz
-  tree 4dc4822ba1eaa221c6b1e330d3f456f3ddefffe68951ecfe1e4e938fb6c250b9
+  unpack https://strace.io/files/7.4/strace-7.4.tar.xz
+  tree 0e3a9763bf7bd53bf2b4a97c3788eba4148b68d31cf7453a1dcdeea93c568118
 }
 
 build() {
