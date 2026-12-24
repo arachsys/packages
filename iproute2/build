@@ -2,15 +2,15 @@ require bison flex
 
 check() {
   url https://www.kernel.org/pub/linux/utils/net/iproute2/
-  match version 7.3.0 'iproute2-([0-9.]+)\.tar'
+  match version 7.4.0 'iproute2-([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.3.0.tar.xz
+  unpack https://www.kernel.org/pub/linux/utils/net/iproute2/iproute2-7.4.0.tar.xz
   apply nocompat.diff
   apply paths.diff
   apply unspec.diff
-  tree b120076faefdbb5b1d2a4051ee2860f2a4c8d715d8328c18bf9a30d0f7b0c6f8
+  tree 4b096c7468cd5072d0944bca6ccce7aed848da38c76b07f4b4dfc27d6a6f2240
 }
 
 build() {
