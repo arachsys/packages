@@ -2,16 +2,16 @@ enable setuid setgid
 
 check() {
   url https://github.com/shadow-maint/shadow/tags
-  match version 4.20.5 'tags/([0-9.]+)\.tar'
+  match version 4.21.1 'tags/([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://github.com/shadow-maint/shadow/releases/download/4.20.5/shadow-4.20.5.tar.xz
+  unpack https://github.com/shadow-maint/shadow/releases/download/4.21.1/shadow-4.21.1.tar.xz
   apply backups.diff
   apply defaults.diff
   apply nss.diff
   apply paths.diff
-  tree 563cca0db48cef2987021095be8901900997305cc8b905afa4b48e6ea363835a
+  tree 89efe0b08741325afe564068ea3e5c9a3d59d7d47db52fc5f97abe8e37b7490a
 }
 
 build() {

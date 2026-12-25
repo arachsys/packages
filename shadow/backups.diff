@@ -1,5 +1,5 @@
 diff --git a/lib/commonio.c b/lib/commonio.c
-index da530ef2..1f09a981 100644
+index c9dbcc39..297a50dc 100644
 --- a/lib/commonio.c
 +++ b/lib/commonio.c
 @@ -231,7 +231,7 @@ static /*@null@*/ /*@dependent@*/FILE *fmkstemp_set_perms (
@@ -19,7 +19,7 @@ index da530ef2..1f09a981 100644
  
  
  static void free_linked_list (struct commonio_db *db)
-@@ -867,6 +868,7 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
+@@ -864,6 +865,7 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
  			goto fail;
  		}
  
@@ -27,7 +27,7 @@ index da530ef2..1f09a981 100644
  		/*
  		 * Create backup file.
  		 */
-@@ -879,6 +881,7 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
+@@ -876,6 +878,7 @@ commonio_close(struct commonio_db *db, MAYBE_UNUSED bool process_selinux)
  		if (create_backup(db->filename, db->fp) != 0) {
  			errors = true;
  		}
@@ -36,10 +36,10 @@ index da530ef2..1f09a981 100644
  		if (fclose (db->fp) != 0) {
  			errors = true;
 diff --git a/src/useradd.c b/src/useradd.c
-index 5404b46c..db4e93bf 100644
+index 216fc635..72b9c699 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
-@@ -715,6 +715,7 @@ set_defaults(void)
+@@ -761,6 +761,7 @@ set_defaults(void)
  		goto err_free_def;
  	}
  
@@ -47,7 +47,7 @@ index 5404b46c..db4e93bf 100644
  	/*
  	 * Rename the current default file to its backup name.
  	 */
-@@ -725,6 +726,7 @@ set_defaults(void)
+@@ -771,6 +772,7 @@ set_defaults(void)
  		unlink (new_file);
  		goto err_free_def;
  	}
@@ -56,10 +56,10 @@ index 5404b46c..db4e93bf 100644
  	/*
  	 * Rename the new default file to its correct name.
 diff --git a/src/vipw.c b/src/vipw.c
-index 783e2ded..a8ac71a9 100644
+index 76b4a52d..482170d5 100644
 --- a/src/vipw.c
 +++ b/src/vipw.c
-@@ -438,8 +438,10 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
+@@ -454,8 +454,10 @@ vipwedit (const char *file, int (*file_lock) (void), int (*file_unlock) (bool))
  #ifdef WITH_TCB
  	}
  #endif				/* WITH_TCB */

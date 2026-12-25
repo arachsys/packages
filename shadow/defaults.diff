@@ -1,5 +1,5 @@
 diff --git a/lib/getdef.c b/lib/getdef.c
-index 4616b65e..793ee326 100644
+index a5fa66bd..5c63c586 100644
 --- a/lib/getdef.c
 +++ b/lib/getdef.c
 @@ -214,12 +214,17 @@ static void def_load (void);
@@ -44,10 +44,10 @@ index e687a2ee..bb8d4a2c 100644
  extern int getdef_num (const char *, int);
  extern unsigned long getdef_ulong (const char *, unsigned long);
 diff --git a/lib/limits.c b/lib/limits.c
-index 3fabe54d..4ebb395a 100644
+index 1d62eacf..97ff0aa8 100644
 --- a/lib/limits.c
 +++ b/lib/limits.c
-@@ -447,7 +447,7 @@ void setup_limits (const struct passwd *info)
+@@ -446,7 +446,7 @@ void setup_limits (const struct passwd *info)
  {
  	char *cp;
  
@@ -57,20 +57,20 @@ index 3fabe54d..4ebb395a 100644
  	}
  
 diff --git a/lib/salt.c b/lib/salt.c
-index f80a9911..af1acf7e 100644
+index 17f7197a..03ce6b30 100644
 --- a/lib/salt.c
 +++ b/lib/salt.c
-@@ -353,7 +353,7 @@ static /*@observer@*/const char *gensalt (size_t salt_size)
+@@ -381,7 +381,7 @@ crypt_make_salt(/*@null@*//*@observer@*/const char *method, /*@null@*/const long
+ 	unsigned long        cost;
+ 	enum encrypt_method  m;
  
- 	bzero(result, GENSALT_SETTING_SIZE);
- 
--	method = meth ?: getdef_str("ENCRYPT_METHOD") ?: "SHA512";
-+	method = meth ?: getdef_str("ENCRYPT_METHOD") ?: "BCRYPT";
+-	method = method ?: getdef_str("ENCRYPT_METHOD") ?: "SHA512";
++	method = method ?: getdef_str("ENCRYPT_METHOD") ?: "BCRYPT";
  
  	if (streq(method, "SHA256")) {
- 		MAGNUM(result, '5');
+ 		m = ENCRYPT_METHOD_SHA256;
 diff --git a/src/useradd.c b/src/useradd.c
-index db4e93bf..36c07b1f 100644
+index 72b9c699..cae490b2 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
 @@ -1434,7 +1434,7 @@ static void process_flags (int argc, char **argv, struct option_flags *flags)
@@ -83,11 +83,11 @@ index db4e93bf..36c07b1f 100644
  
  	/*
 diff --git a/src/userdel.c b/src/userdel.c
-index 20f28281..d38110db 100644
+index d4014862..c1be56b4 100644
 --- a/src/userdel.c
 +++ b/src/userdel.c
-@@ -221,7 +221,7 @@ static void update_groups (bool process_selinux)
- 			user_name, ngrp->gr_name);
+@@ -237,7 +237,7 @@ static void update_groups (bool process_selinux)
+ 		gr_free (ngrp);
  	}
  
 -	if (getdef_bool ("USERGROUPS_ENAB")) {

@@ -51,7 +51,7 @@ index cc5d4a46..79059593 100644
  	const char   *spawnedEnv[] = {NULL};
  	struct stat  sb;
 diff --git a/src/Makefile.am b/src/Makefile.am
-index c935e05b..793aec44 100644
+index 03eae078..17ee9fb2 100644
 --- a/src/Makefile.am
 +++ b/src/Makefile.am
 @@ -3,7 +3,7 @@ EXTRA_DIST = \
@@ -64,10 +64,10 @@ index c935e05b..793aec44 100644
  sgidperms = 2755
  
 diff --git a/src/Makefile.in b/src/Makefile.in
-index ee8702fa..c688b456 100644
+index 2004be42..f0ff51a0 100644
 --- a/src/Makefile.in
 +++ b/src/Makefile.in
-@@ -606,7 +606,7 @@ EXTRA_DIST = \
+@@ -607,7 +607,7 @@ EXTRA_DIST = \
  	.indent.pro
  
  ubindir = ${prefix}/bin
@@ -77,10 +77,10 @@ index ee8702fa..c688b456 100644
  sgidperms = 2755
  AM_CPPFLAGS = \
 diff --git a/src/groupadd.c b/src/groupadd.c
-index 483d2822..7fdbe1b3 100644
+index 056cb931..2f945e75 100644
 --- a/src/groupadd.c
 +++ b/src/groupadd.c
-@@ -564,11 +564,6 @@ int main (int argc, char **argv)
+@@ -567,11 +567,6 @@ int main (int argc, char **argv)
  	 */
  	process_flags (argc, argv, &flags);
  
@@ -92,7 +92,7 @@ index 483d2822..7fdbe1b3 100644
  #ifdef SHADOWGRP
  	is_shadow_grp = sgr_file_present ();
  #endif
-@@ -587,11 +582,6 @@ int main (int argc, char **argv)
+@@ -590,11 +585,6 @@ int main (int argc, char **argv)
  
  	grp_update ();
  	close_files (&flags);
@@ -105,10 +105,10 @@ index 483d2822..7fdbe1b3 100644
  	nscd_flush_cache ("group");
  	sssd_flush_cache (SSSD_DB_GROUP);
 diff --git a/src/groupdel.c b/src/groupdel.c
-index 19d67fc3..ba5adac8 100644
+index b5930cb2..2a3e2ff6 100644
 --- a/src/groupdel.c
 +++ b/src/groupdel.c
-@@ -395,11 +395,6 @@ int main (int argc, char **argv)
+@@ -393,11 +393,6 @@ int main (int argc, char **argv)
  		group_busy (group_id);
  	}
  
@@ -120,7 +120,7 @@ index 19d67fc3..ba5adac8 100644
  	/*
  	 * Do the hard stuff - open the files, delete the group entries,
  	 * then close and update the files.
-@@ -410,11 +405,6 @@ int main (int argc, char **argv)
+@@ -408,11 +403,6 @@ int main (int argc, char **argv)
  
  	close_files (&flags);
  
@@ -133,10 +133,10 @@ index 19d67fc3..ba5adac8 100644
  	sssd_flush_cache (SSSD_DB_GROUP);
  
 diff --git a/src/su.c b/src/su.c
-index cc74ab3a..6b9b6739 100644
+index 7c26cdcb..f233eecb 100644
 --- a/src/su.c
 +++ b/src/su.c
-@@ -928,7 +928,7 @@ static void set_environment (struct passwd *pw)
+@@ -925,7 +925,7 @@ static void set_environment (struct passwd *pw)
  
  	cp = getdef_str ((pw->pw_uid == 0) ? "ENV_SUPATH" : "ENV_PATH");
  	if (NULL == cp) {
@@ -146,7 +146,7 @@ index cc74ab3a..6b9b6739 100644
  		addenv (cp, NULL);
  	} else {
 diff --git a/src/useradd.c b/src/useradd.c
-index 36c07b1f..9eda4712 100644
+index cae490b2..108d0d9f 100644
 --- a/src/useradd.c
 +++ b/src/useradd.c
 @@ -82,9 +82,6 @@
@@ -159,7 +159,7 @@ index 36c07b1f..9eda4712 100644
  #ifndef USER_DEFAULTS_FILE
  #define USER_DEFAULTS_FILE "/etc/default/useradd"
  #define NEW_USER_FILE "/etc/default/nuaddXXXXXX"
-@@ -112,7 +109,9 @@ static const char *def_gname = "other";
+@@ -157,7 +154,9 @@ static const char *def_gname = "other";
  static const char *def_home = "/home";
  static const char *def_shell = "/bin/bash";
  static const char *def_template = SKEL_DIR;
@@ -169,7 +169,7 @@ index 36c07b1f..9eda4712 100644
  static const char *def_create_mail_spool = "yes";
  static const char *def_btrfs_subvolume_home = "no";
  static const char *def_btrfs_subvolume_system = "no";
-@@ -440,6 +439,7 @@ get_defaults(const struct option_flags *flags)
+@@ -486,6 +485,7 @@ get_defaults(const struct option_flags *flags)
  				def_template = xstrdup(ccp);
  		}
  
@@ -177,7 +177,7 @@ index 36c07b1f..9eda4712 100644
  		/*
  		 * Default Usr Skeleton information
  		 */
-@@ -453,6 +453,7 @@ get_defaults(const struct option_flags *flags)
+@@ -499,6 +499,7 @@ get_defaults(const struct option_flags *flags)
  				def_usrtemplate = xstrdup(ccp);
  			}
  		}
@@ -185,7 +185,7 @@ index 36c07b1f..9eda4712 100644
  
  		/*
  		 * Create by default user mail spool or not ?
-@@ -514,7 +515,9 @@ static void show_defaults (void)
+@@ -560,7 +561,9 @@ static void show_defaults (void)
  	printf ("EXPIRE=%s\n", def_expire);
  	printf ("SHELL=%s\n", def_shell);
  	printf ("SKEL=%s\n", def_template);
@@ -195,7 +195,7 @@ index 36c07b1f..9eda4712 100644
  	printf ("CREATE_MAIL_SPOOL=%s\n", def_create_mail_spool);
  	printf ("BTRFS_SUBVOLUME_HOME=%s\n", def_btrfs_subvolume_home);
  	printf ("BTRFS_SUBVOLUME_SYSTEM=%s\n", def_btrfs_subvolume_system);
-@@ -539,7 +542,9 @@ set_defaults(void)
+@@ -585,7 +588,9 @@ set_defaults(void)
  	bool  out_expire = false;
  	bool  out_shell = false;
  	bool  out_skel = false;
@@ -205,7 +205,7 @@ index 36c07b1f..9eda4712 100644
  	bool  out_create_mail_spool = false;
  	bool  out_btrfs_subvolume_home = false;
  	bool  out_btrfs_subvolume_system = false;
-@@ -642,9 +647,11 @@ set_defaults(void)
+@@ -688,9 +693,11 @@ set_defaults(void)
  		} else if (!out_skel && streq(buf, DSKEL)) {
  			fprintf(ofp, DSKEL "=%s\n", def_template);
  			out_skel = true;
@@ -217,7 +217,7 @@ index 36c07b1f..9eda4712 100644
  		} else if (!out_create_mail_spool
  			   && streq(buf, DCREATE_MAIL_SPOOL))
  		{
-@@ -691,8 +698,10 @@ set_defaults(void)
+@@ -737,8 +744,10 @@ set_defaults(void)
  		fprintf (ofp, DSHELL "=%s\n", def_shell);
  	if (!out_skel)
  		fprintf (ofp, DSKEL "=%s\n", def_template);
@@ -247,7 +247,7 @@ index 36c07b1f..9eda4712 100644
  	const char *pname;
  	pid_t childpid;
  	int failed;
-@@ -2506,11 +2514,6 @@ int main (int argc, char **argv)
+@@ -2510,11 +2518,6 @@ int main (int argc, char **argv)
  	process_flags (argc, argv, &flags);
  	process_selinux = !flags.chroot && !flags.prefix;
  
@@ -259,18 +259,20 @@ index 36c07b1f..9eda4712 100644
  	/*
  	 * See if we are messing with the defaults file, or creating
  	 * a new user.
-@@ -2662,8 +2665,10 @@ int main (int argc, char **argv)
+@@ -2666,10 +2669,12 @@ int main (int argc, char **argv)
  		if (home_added) {
  			copy_tree (def_template, prefix_user_home, false,
  			           (uid_t)-1, user_id, (gid_t)-1, user_gid);
 +#ifdef USRSKELDIR
- 			copy_tree (def_usrtemplate, prefix_user_home, false,
- 			           (uid_t)-1, user_id, (gid_t)-1, user_gid);
+ 			if (streq(def_template, default_skel)) {
+ 				copy_tree(def_usrtemplate, prefix_user_home, false,
+ 				           (uid_t)-1, user_id, (gid_t)-1, user_gid);
+ 			}
 +#endif
  		} else {
  			eprintf(_("%s: warning: the home directory %s already exists.\n"
  			          "%s: Not copying any file from skel directory into it.\n"),
-@@ -2677,10 +2682,5 @@ int main (int argc, char **argv)
+@@ -2683,10 +2688,5 @@ int main (int argc, char **argv)
  		create_mail (&flags);
  	}
  
@@ -282,10 +284,10 @@ index 36c07b1f..9eda4712 100644
  	return E_SUCCESS;
  }
 diff --git a/src/userdel.c b/src/userdel.c
-index d38110db..12be607e 100644
+index c1be56b4..a76c8f7d 100644
 --- a/src/userdel.c
 +++ b/src/userdel.c
-@@ -965,10 +965,6 @@ int main (int argc, char **argv)
+@@ -964,10 +964,6 @@ int main (int argc, char **argv)
  	{
  		const struct passwd *pwd;
  
@@ -296,7 +298,7 @@ index d38110db..12be607e 100644
  		pw_open(O_RDONLY);
  		pwd = pw_locate (user_name); /* we care only about local users */
  		if (NULL == pwd) {
-@@ -1136,10 +1132,6 @@ int main (int argc, char **argv)
+@@ -1135,10 +1131,6 @@ int main (int argc, char **argv)
  		user_cancel (user_name);
  	close_files (&flags);
  
@@ -308,10 +310,10 @@ index d38110db..12be607e 100644
  	if (remove_tcbdir (user_name, user_id)) {
  		errors = true;
 diff --git a/src/usermod.c b/src/usermod.c
-index bd9dc82c..27f3690d 100644
+index 3065cd5f..92963843 100644
 --- a/src/usermod.c
 +++ b/src/usermod.c
-@@ -1189,8 +1189,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
+@@ -1185,8 +1185,7 @@ process_flags(int argc, char **argv, struct option_flags *flags)
  				}
  				if (!streq(optarg, "")
  				     && '*'  != optarg[0]
