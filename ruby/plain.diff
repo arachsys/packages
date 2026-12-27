@@ -1,8 +1,8 @@
 diff --git a/ruby.c b/ruby.c
-index b00fc150..7011475c 100644
+index f8811ea8..f16dfb34 100644
 --- a/ruby.c
 +++ b/ruby.c
-@@ -2073,7 +2073,7 @@ show_help(const char *progname, int help)
+@@ -2125,7 +2125,7 @@ show_help(const char *progname, int help)
                  tty = tty_enabled();
                  dup2(fd, 1);
                  dup2(fd, 2);
@@ -11,7 +11,7 @@ index b00fc150..7011475c 100644
                  fflush(stdout);
                  dup2(oldout, 1);
                  dup2(olderr, 2);
-@@ -2083,7 +2083,7 @@ show_help(const char *progname, int help)
+@@ -2135,7 +2135,7 @@ show_help(const char *progname, int help)
  #endif
          }
      }

@@ -3,20 +3,21 @@ require libffi
 
 check() {
   url https://www.ruby-lang.org/en/downloads/
-  match version 4.0.10 'ruby-([0-9.]+)\.tar'
+  match version 4.1.0 'ruby-([0-9.]+)\.tar'
 
   url https://github.com/yaml/libyaml/tags
   match libyaml 0.2.7 'tags/([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.gz
+  unpack https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.gz
   unpack -d libyaml \
     https://github.com/yaml/libyaml/releases/download/0.2.7/yaml-0.2.7.tar.gz
   apply irb.diff
+  apply musl.diff
   apply paths.diff
   apply plain.diff
-  tree fd290add46963e0da63a6a4a953c832dc2bb4a9cc7b7552712706459b5399322
+  tree 3af484bcf11b62fb2a4bf73440c93d58da8aee5dd8369a2d911401ba7910bf55
 }
 
 build() {
