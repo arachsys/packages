@@ -11,7 +11,7 @@ check() {
   match nghttp2 1.72.0 'tags/v([0-9.]+)\.tar'
 
   url https://github.com/ngtcp2/ngtcp2/tags
-  match ngtcp2 1.27.0 'tags/v([0-9.]+)\.tar'
+  match ngtcp2 1.27.1 'tags/v([0-9.]+)\.tar'
 
   url https://github.com/ngtcp2/nghttp3/tags
   match nghttp3 1.20.0 'tags/v([0-9.]+)\.tar'
@@ -24,10 +24,10 @@ prepare() {
   unpack -d nghttp2 \
     https://github.com/nghttp2/nghttp2/releases/download/v1.72.0/nghttp2-1.72.0.tar.xz
   unpack -d ngtcp2 \
-    https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.0/ngtcp2-1.27.0.tar.xz
+    https://github.com/ngtcp2/ngtcp2/releases/download/v1.27.1/ngtcp2-1.27.1.tar.xz
   unpack -d nghttp3 \
     https://github.com/ngtcp2/nghttp3/releases/download/v1.20.0/nghttp3-1.20.0.tar.xz
-  tree db15be4904230a3e320ac253bc9022efd43784dcf8bc3552b7f8b09c49669389
+  tree 221649765b2b6a18d508678fa2e56c2900465b7fbdd7434915d95fb2a11307b3
 }
 
 build() {
