@@ -1,5 +1,5 @@
 diff --git a/Makefile b/Makefile
-index f91354f4..504cfc99 100644
+index c9f2a25a..61149f00 100644
 --- a/Makefile
 +++ b/Makefile
 @@ -40,10 +40,10 @@ PREFIX = /usr/local
@@ -18,7 +18,7 @@ index f91354f4..504cfc99 100644
  # Both Cygwin and MSYS2 have "_NT" in their uname.
  os = $(shell uname | sed 's/.*_NT.*/Windows/')
 diff --git a/doc/pages/options.asciidoc b/doc/pages/options.asciidoc
-index d975b4b0..f715f28e 100644
+index d7663d26..8122fc49 100644
 --- a/doc/pages/options.asciidoc
 +++ b/doc/pages/options.asciidoc
 @@ -265,7 +265,7 @@ are exclusively available to built-in options.
@@ -30,19 +30,36 @@ index d975b4b0..f715f28e 100644
      directories to search for *gf* command and filenames completion
      `%/` represents the current buffer directory
  
+diff --git a/rc/filetype/just.kak b/rc/filetype/just.kak
+index e86f5380..6dbfbe11 100644
+--- a/rc/filetype/just.kak
++++ b/rc/filetype/just.kak
+@@ -70,8 +70,10 @@ add-highlighter shared/justfile/body/interpreters/defaultshell default-region gr
+ add-highlighter shared/justfile/body/interpreters/defaultshell/ ref sh
+ add-highlighter shared/justfile/body/interpreters/defaultshell/ regex '^\h+(@)' 1:operator
+ 
+-add-highlighter shared/justfile/body/interpreters/bash region '^\h+#!\h?/usr/bin/env bash' '^[^\h]' ref sh
+-add-highlighter shared/justfile/body/interpreters/sh region '^\h+#!\h?/usr/bin/env sh' '^[^\h]' ref sh
++add-highlighter shared/justfile/body/interpreters/bash region '^\h+#!\h?/bin/bash' '^[^\h]' ref sh
++add-highlighter shared/justfile/body/interpreters/bash region '^\h+#!\h?/bin/env bash' '^[^\h]' ref sh
++add-highlighter shared/justfile/body/interpreters/sh region '^\h+#!\h?/bin/sh' '^[^\h]' ref sh
++add-highlighter shared/justfile/body/interpreters/sh region '^\h+#!\h?/bin/env sh' '^[^\h]' ref sh
+ 
+ add-highlighter shared/justfile/body/ regex '(\{{2})([\w-]+(?:\(\))?)(\}{2})' 1:operator 2:variable 3:operator
+ 
 diff --git a/rc/tools/man.kak b/rc/tools/man.kak
-index 2fcc9814..9d807ab3 100644
+index e53a8adf..7e35c3ab 100644
 --- a/rc/tools/man.kak
 +++ b/rc/tools/man.kak
-@@ -63,7 +63,7 @@ define-command -hidden -params ..3 man-impl %{ evaluate-commands %sh{
- 
- define-command -params ..1 \
-     -shell-script-candidates %{
+@@ -67,7 +67,7 @@ define-command -params ..1 \
+             # if MANPATH already exists, manpath will print a warning and use the value
+             MANPATH="$(manpath 2>/dev/null)"
+         fi
 -        find /usr/share/man/ $(printf %s "${MANPATH}" |
 +        find /lib/man/ $(printf %s "${MANPATH}" |
-             sed 's/:/ /') -name '*.[1-8]*' |
-             sed 's,^.*/\(.*\)\.\([1-8][a-zA-Z]*\).*$,\1(\2),'
-     } \
+             sed 's/:/ /g') -name '*.[1-9]*' |
+             sed 's,^.*/\(.*\)\.\([1-9][a-zA-Z]*\).*$,\1(\2),' |
+             awk '!x[$0]++' # remove duplicates
 diff --git a/share/kak/kakrc b/share/kak/kakrc
 index c4218926..fbb4c8bf 100644
 --- a/share/kak/kakrc
@@ -62,10 +79,10 @@ index c4218926..fbb4c8bf 100644
      fi
  }
 diff --git a/src/main.cc b/src/main.cc
-index 96972ca1..c68d854f 100644
+index 565a68c6..01b5f4dc 100644
 --- a/src/main.cc
 +++ b/src/main.cc
-@@ -117,12 +117,12 @@ String runtime_directory()
+@@ -121,12 +121,12 @@ String runtime_directory()
          return runtime_directory;
  
      char relpath[PATH_MAX+1];
@@ -80,7 +97,7 @@ index 96972ca1..c68d854f 100644
  }
  
  String config_directory()
-@@ -492,7 +492,7 @@ void register_options()
+@@ -496,7 +496,7 @@ void register_options()
                        Regex{});
      reg.declare_option("filetype", "buffer filetype", ""_str);
      reg.declare_option("path", "path to consider when trying to find a file",
@@ -89,7 +106,7 @@ index 96972ca1..c68d854f 100644
      reg.declare_option("completers", "insert mode completers to execute.",
                         InsertCompleterDescList({
                             InsertCompleterDesc{ InsertCompleterDesc::Filename, {} },
-@@ -1243,7 +1243,7 @@ asm(".pushsection \".debug_gdb_scripts\", \"MS\"," PROGBITS ",1" R"(
+@@ -1247,7 +1247,7 @@ asm(".pushsection \".debug_gdb_scripts\", \"MS\"," PROGBITS ",1" R"(
  .byte 4
  .ascii "kakoune-inline-gdb.py\n"
  .ascii "import os.path\n"
@@ -99,7 +116,7 @@ index 96972ca1..c68d854f 100644
  .ascii "import kakoune\n"
  .ascii "gdb.printing.register_pretty_printer(gdb.current_objfile(), kakoune.build_pretty_printer())\n\0"
 diff --git a/src/shell_manager.cc b/src/shell_manager.cc
-index ee382e13..a75b090a 100644
+index 565f92c9..4257dc78 100644
 --- a/src/shell_manager.cc
 +++ b/src/shell_manager.cc
 @@ -22,6 +22,7 @@
@@ -108,7 +125,7 @@ index ee382e13..a75b090a 100644
  #include <errno.h>
 +#include <paths.h>
  
- #if defined(__CYGWIN__)
+ #if defined(__CYGWIN__) || defined(__APPLE__)
  #define vfork fork
 @@ -46,21 +47,39 @@ ShellManager::ShellManager(ConstArrayView<EnvVarDesc> builtin_env_vars)
          return S_ISREG(st.st_mode) and executable;

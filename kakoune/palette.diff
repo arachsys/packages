@@ -1,5 +1,5 @@
 diff --git a/doc/pages/options.asciidoc b/doc/pages/options.asciidoc
-index 68b5354b..d975b4b0 100644
+index 5f103eb1..d7663d26 100644
 --- a/doc/pages/options.asciidoc
 +++ b/doc/pages/options.asciidoc
 @@ -402,6 +402,11 @@ are exclusively available to built-in options.
@@ -15,10 +15,10 @@ index 68b5354b..d975b4b0 100644
  *startup_info_version* `int`::
      _default_ 0 +
 diff --git a/src/main.cc b/src/main.cc
-index 997f3f86..96972ca1 100644
+index 27e19eee..565a68c6 100644
 --- a/src/main.cc
 +++ b/src/main.cc
-@@ -528,7 +528,8 @@ void register_options()
+@@ -532,7 +532,8 @@ void register_options()
                         "    terminal_padding_char          codepoint\n"
                         "    terminal_padding_fill          bool\n"
                         "    terminal_cursor_native         bool\n"
@@ -29,7 +29,7 @@ index 997f3f86..96972ca1 100644
      reg.declare_option("modelinefmt", "format string used to generate the modeline",
                         "%val{bufname} %val{cursor_line}:%val{cursor_char_column} {{context_info}} {{mode_info}} - %val{client}@[%val{session}]"_str);
 diff --git a/src/terminal_ui.cc b/src/terminal_ui.cc
-index fbc6948e..a9ceae20 100644
+index b74c57a7..e08d0127 100644
 --- a/src/terminal_ui.cc
 +++ b/src/terminal_ui.cc
 @@ -226,13 +226,24 @@ void TerminalUI::Screen::set_face(const Face& face, Writer& writer)

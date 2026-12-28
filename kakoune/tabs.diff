@@ -1,8 +1,8 @@
 diff --git a/rc/filetype/c-family.kak b/rc/filetype/c-family.kak
-index f18bf635..9ac75bd7 100644
+index b44b767a..69f2bba4 100644
 --- a/rc/filetype/c-family.kak
 +++ b/rc/filetype/c-family.kak
-@@ -204,7 +204,7 @@ evaluate-commands %sh{
+@@ -208,7 +208,7 @@ evaluate-commands %sh{
              maybe_at=''
          fi
  
@@ -11,7 +11,7 @@ index f18bf635..9ac75bd7 100644
              add-highlighter shared/$ft regions
              add-highlighter shared/$ft/code default-region group
              add-highlighter shared/$ft/string region %{$maybe_at(?<!')(?<!'\\\\)"} %{(?<!\\\\)(?:\\\\\\\\)*"} fill string
-@@ -218,7 +218,7 @@ evaluate-commands %sh{
+@@ -222,7 +222,7 @@ evaluate-commands %sh{
              add-highlighter shared/$ft/macro/ regex ^\\h*(#\\h*\\S*) 1:meta
              add-highlighter shared/$ft/macro/ regex ^\\h*#\\h*include\\h+(<[^>]*>|"(?:[^"\\\\]|\\\\.)*") 1:module
              add-highlighter shared/$ft/macro/ regex /\\*.*?\\*/ 0:comment
@@ -21,10 +21,10 @@ index f18bf635..9ac75bd7 100644
  }
  
 diff --git a/rc/tools/git.kak b/rc/tools/git.kak
-index c9d156b3..4ae8eedb 100644
+index 19fc0046..4aceb868 100644
 --- a/rc/tools/git.kak
 +++ b/rc/tools/git.kak
-@@ -813,9 +813,7 @@ define-command -params 1.. \
+@@ -816,9 +816,7 @@ define-command -params 1.. \
          num_inserted=0
          num_deleted=0
          for selection_desc in $kak_selections_desc; do {

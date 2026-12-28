@@ -1,8 +1,8 @@
 diff --git a/src/command_manager.cc b/src/command_manager.cc
-index 6789beea..666ff078 100644
+index f4ab555e..af5a15a1 100644
 --- a/src/command_manager.cc
 +++ b/src/command_manager.cc
-@@ -359,8 +359,8 @@ void expand_token(Token&& token, const Context& context, const ShellContext& she
+@@ -361,8 +361,8 @@ void expand_token(Token&& token, const Context& context, const ShellContext& she
      case Token::Type::ShellExpand:
      {
          auto str = ShellManager::instance().eval(
@@ -14,10 +14,10 @@ index 6789beea..666ff078 100644
  
          if (not str.empty() and str.back() == '\n')
 diff --git a/src/shell_manager.cc b/src/shell_manager.cc
-index 565f92c9..aa42035b 100644
+index 4257dc78..ba06203a 100644
 --- a/src/shell_manager.cc
 +++ b/src/shell_manager.cc
-@@ -86,7 +86,7 @@ ShellManager::ShellManager(ConstArrayView<EnvVarDesc> builtin_env_vars)
+@@ -97,7 +97,7 @@ ShellManager::ShellManager(ConstArrayView<EnvVarDesc> builtin_env_vars)
  namespace
  {
  
@@ -26,7 +26,7 @@ index 565f92c9..aa42035b 100644
                    ConstArrayView<String> params,
                    ConstArrayView<String> kak_env,
                    bool open_stdin) noexcept
-@@ -98,10 +98,19 @@ Shell spawn_shell(const char* shell, StringView cmdline,
+@@ -109,10 +109,19 @@ Shell spawn_shell(const char* shell, StringView cmdline,
          envptrs.push_back(env.c_str());
      envptrs.push_back(nullptr);
  
@@ -50,7 +50,7 @@ index 565f92c9..aa42035b 100644
      for (auto& param : params)
          execparams.push_back(param.c_str());
      execparams.push_back(nullptr);
-@@ -297,7 +306,9 @@ std::pair<String, int> ShellManager::eval(
+@@ -308,7 +317,9 @@ std::pair<String, int> ShellManager::eval(
      });
  
      auto spawn_time = profile ? Clock::now() : Clock::time_point{};
