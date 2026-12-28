@@ -1,8 +1,8 @@
 diff --git a/sshd.c b/sshd.c
-index da2aba93..4fe6dce6 100644
+index e1520c94..a51c1ef2 100644
 --- a/sshd.c
 +++ b/sshd.c
-@@ -1477,12 +1477,11 @@ main(int ac, char **av)
+@@ -1523,12 +1523,11 @@ main(int ac, char **av)
  		}
  	}
  

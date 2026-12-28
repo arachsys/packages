@@ -3,11 +3,11 @@ require libedit
 
 check() {
   url https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/
-  match version 10.6p2 'openssh-([0-9.]+p[0-9]+)\.tar'
+  match version 10.7p1 'openssh-([0-9.]+p[0-9]+)\.tar'
 }
 
 prepare() {
-  unpack https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.6p2.tar.gz
+  unpack https://cdn.openbsd.org/pub/OpenBSD/OpenSSH/portable/openssh-10.7p1.tar.gz
   apply agent.diff
   apply chroot.diff
   apply config.diff
@@ -15,7 +15,7 @@ prepare() {
   apply mktemp.diff
   apply self.diff
   apply shell.diff
-  tree 19c36e63f3d941a43eb24af35ee283a6e50ccc01ee182c0a5fe0ef388baa0209
+  tree 4a3e23d1cc55d506cf784c4ad08ee57ddcffe68bb6334ed24925e82bc5906c1c
 }
 
 build() {

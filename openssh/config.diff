@@ -26,10 +26,10 @@ index 031186f2..1a09f68e 100644
  			    "ignore %.100s.", rhosts_files[rhosts_file_index]);
  			free(path);
 diff --git a/hostfile.c b/hostfile.c
-index 033b2910..aa3a4c50 100644
+index 2fd25410..e3ad485a 100644
 --- a/hostfile.c
 +++ b/hostfile.c
-@@ -503,13 +503,14 @@ write_host_entry(FILE *f, const char *host, const char *ip,
+@@ -502,13 +502,14 @@ write_host_entry(FILE *f, const char *host, const char *ip,
  void
  hostfile_create_user_ssh_dir(const char *filename, int notify)
  {
@@ -45,7 +45,7 @@ index 033b2910..aa3a4c50 100644
  	dotsshdir = tilde_expand_filename("~/" _PATH_SSH_USER_DIR, getuid());
  	if (strlen(dotsshdir) > len || strncmp(filename, dotsshdir, len) != 0)
  		goto out; /* not ~/.ssh prefixed */
-@@ -521,7 +522,11 @@ hostfile_create_user_ssh_dir(const char *filename, int notify)
+@@ -520,7 +521,11 @@ hostfile_create_user_ssh_dir(const char *filename, int notify)
  #ifdef WITH_SELINUX
  		ssh_selinux_setfscreatecon(dotsshdir);
  #endif
@@ -58,7 +58,7 @@ index 033b2910..aa3a4c50 100644
  			error("Could not create directory '%.200s' (%s).",
  			    dotsshdir, strerror(errno));
  		else if (notify)
-@@ -531,6 +536,7 @@ hostfile_create_user_ssh_dir(const char *filename, int notify)
+@@ -530,6 +535,7 @@ hostfile_create_user_ssh_dir(const char *filename, int notify)
  #endif
  	}
   out:
@@ -67,10 +67,10 @@ index 033b2910..aa3a4c50 100644
  }
  
 diff --git a/pathnames.h b/pathnames.h
-index 14fe125b..fd91ce52 100644
+index afdd5f0c..27e4e85d 100644
 --- a/pathnames.h
 +++ b/pathnames.h
-@@ -64,7 +64,8 @@
+@@ -65,7 +65,8 @@
   * The directory in user's home directory in which the files reside. The
   * directory should be world-readable (though not all files are).
   */

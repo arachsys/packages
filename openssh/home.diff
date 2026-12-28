@@ -1,26 +1,25 @@
 diff --git a/misc.c b/misc.c
-index 866f7b8e..ec1fff04 100644
+index 82c500ad..1e41bb18 100644
 --- a/misc.c
 +++ b/misc.c
-@@ -1276,6 +1276,7 @@ int
- tilde_expand(const char *filename, uid_t uid, char **retp)
+@@ -1293,6 +1293,7 @@ int
+ tilde_expand(const char *filename, uid_t uid, int quiet, char **retp)
  {
  	char *ocopy = NULL, *copy, *s = NULL;
 +	const char *home = getenv("HOME");
  	const char *path = NULL, *user = NULL;
  	struct passwd *pw;
  	size_t len;
-@@ -1313,15 +1314,19 @@ tilde_expand(const char *filename, uid_t uid, char **retp)
- 			error_f("No such user %s", user);
+@@ -1331,15 +1332,18 @@ tilde_expand(const char *filename, uid_t uid, int quiet, char **retp)
+ 			do_log2_f(level, "No such user %s", user);
  			goto out;
  		}
 -	} else if ((pw = getpwuid(uid)) == NULL) {
--		error_f("No such uid %ld", (long)uid);
+-		do_log2_f(level, "No such uid %ld", (long)uid);
 -		goto out;
-+		home = pw->pw_dir;
 +	} else if (home == NULL || uid != getuid()) {
 +		if ((pw = getpwuid(uid)) == NULL) {
-+			error_f("No such uid %ld", (long)uid);
++			do_log2_f(level, "No such uid %ld", (long)uid);
 +			goto out;
 +		}
 +		home = pw->pw_dir;
@@ -33,13 +32,13 @@ index 866f7b8e..ec1fff04 100644
 -	if ((r = xasprintf(&s, "%s%s%s", pw->pw_dir,
 +	if ((r = xasprintf(&s, "%s%s%s", home,
  	    slash ? "/" : "", path != NULL ? path : "")) <= 0) {
- 		error_f("xasprintf failed");
+ 		do_log2_f(level, "xasprintf failed");
  		goto out;
 diff --git a/ssh-add.c b/ssh-add.c
-index 515272a3..94547942 100644
+index a8cf126a..7f212d97 100644
 --- a/ssh-add.c
 +++ b/ssh-add.c
-@@ -1040,8 +1040,8 @@ main(int argc, char **argv)
+@@ -1075,8 +1075,8 @@ main(int argc, char **argv)
  		}
  
  		for (i = 0; default_files[i]; i++) {
@@ -51,10 +50,10 @@ index 515272a3..94547942 100644
  				continue;
  			if (do_file(agent_fd, deleting, key_only, cert_only,
 diff --git a/ssh-keygen.c b/ssh-keygen.c
-index 5c2d645a..04049340 100644
+index 3b69b6ce..42f29fbb 100644
 --- a/ssh-keygen.c
 +++ b/ssh-keygen.c
-@@ -278,7 +278,7 @@ ask_filename(struct passwd *pw, const char *prompt)
+@@ -288,7 +288,7 @@ ask_filename(struct passwd *pw, const char *prompt)
  		}
  	}
  	snprintf(identity_file, sizeof(identity_file),
@@ -64,10 +63,10 @@ index 5c2d645a..04049340 100644
  	fflush(stdout);
  	if (fgets(buf, sizeof(buf), stdin) == NULL)
 diff --git a/ssh.c b/ssh.c
-index fe660efb..68e8c218 100644
+index e391e1f8..23906b14 100644
 --- a/ssh.c
 +++ b/ssh.c
-@@ -578,8 +578,8 @@ process_config_files(const char *host_name, struct passwd *pw,
+@@ -587,8 +587,8 @@ process_config_files(const char *host_name, struct passwd *pw,
  			fatal("Can't open user config file %.100s: "
  			    "%.100s", config, strerror(errno));
  	} else {
@@ -78,12 +77,12 @@ index fe660efb..68e8c218 100644
  		if (r > 0 && (size_t)r < sizeof(buf))
  			(void)read_config_file(buf, pw, host, host_name, cmd,
  			    &options, SSHCONF_CHECKPERM | SSHCONF_USERCONF |
-@@ -1414,7 +1414,7 @@ main(int ac, char **av)
+@@ -1458,7 +1458,7 @@ main(int ac, char **av)
  	    options.host_key_alias : options.host_arg);
  	cinfo->host_arg = xstrdup(options.host_arg);
  	cinfo->remhost = xstrdup(host);
 -	cinfo->homedir = xstrdup(pw->pw_dir);
 +	cinfo->homedir = xstrdup(getenv("HOME") ?: pw->pw_dir);
  	cinfo->locuser = xstrdup(pw->pw_name);
- 	cinfo->jmphost = xstrdup(options.jump_host == NULL ?
- 	    "" : options.jump_host);
+ 	cinfo->jmphost = ssh_jump_spec(&options);
+ 

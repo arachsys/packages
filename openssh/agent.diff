@@ -1,8 +1,8 @@
 diff --git a/pathnames.h b/pathnames.h
-index 8713153d..14fe125b 100644
+index 1dea98a6..afdd5f0c 100644
 --- a/pathnames.h
 +++ b/pathnames.h
-@@ -71,7 +71,7 @@
+@@ -72,7 +72,7 @@
   * Directory spec for ssh-agent sockets and agent sockets forwarded by
   * sshd reside. This directory should not be world-readable.
   */

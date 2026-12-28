@@ -1,8 +1,8 @@
 diff --git a/hostfile.c b/hostfile.c
-index aa3a4c50..1e7e3540 100644
+index e3ad485a..c389f030 100644
 --- a/hostfile.c
 +++ b/hostfile.c
-@@ -654,7 +654,7 @@ hostfile_replace_entries(const char *filename, const char *host, const char *ip,
+@@ -659,7 +659,7 @@ hostfile_replace_entries(const char *filename, const char *host, const char *ip,
  	/*
  	 * Prepare temporary file for in-place deletion.
  	 */
@@ -11,11 +11,33 @@ index aa3a4c50..1e7e3540 100644
  	    (r = asprintf(&back, "%s.old", filename)) == -1) {
  		r = SSH_ERR_ALLOC_FAIL;
  		goto fail;
+diff --git a/misc-agent.c b/misc-agent.c
+index f0ae63a2..6c1a4100 100644
+--- a/misc-agent.c
++++ b/misc-agent.c
+@@ -168,7 +168,7 @@ agent_listener_shared(const char *parent_dir, pid_t pid, const char *tag,
+ 	mode_t prev_mask;
+ 
+ 	*pathp = *dirp = NULL;
+-	xasprintf(&dir, "%s/ssh-XXXXXXXXXXXX", parent_dir);
++	xasprintf(&dir, "%s/ssh-XXXXXX", parent_dir);
+ 	if (mkdtemp(dir) == NULL) {
+ 		error_f("failed to create temporary directory "
+ 		    "in \"%s\": %s", dir, strerror(errno));
+@@ -282,7 +282,7 @@ agent_listener_user(const char *dir, const char *homedir, uid_t uid,
+ 		/* error already logged */
+ 		goto out;
+ 	}
+-	xasprintf(&path, "%s/s.%s.%s.%lld.XXXXXXXXXX",
++	xasprintf(&path, "%s/s.%s.%s.%lld.XXXXXX",
+ 	    rdir, hostnamehash, tag, (long long)pid);
+ 	if ((sock = unix_listener_tmp(path, SSH_LISTEN_BACKLOG)) == -1) {
+ 		/* error already logged */
 diff --git a/misc.c b/misc.c
-index ec1fff04..3bfc19ae 100644
+index 1e41bb18..d227cb1b 100644
 --- a/misc.c
 +++ b/misc.c
-@@ -1931,11 +1931,11 @@ mktemp_proto(char *s, size_t len)
+@@ -1948,11 +1948,11 @@ mktemp_proto(char *s, size_t len)
  	int r;
  
  	if ((tmpdir = getenv("TMPDIR")) != NULL) {
@@ -29,28 +51,6 @@ index ec1fff04..3bfc19ae 100644
  	if (r < 0 || (size_t)r >= len)
  		fatal_f("template string too short");
  }
-diff --git a/misc-agent.c b/misc-agent.c
-index fc62dc60..cccb247c 100644
---- a/misc-agent.c
-+++ b/misc-agent.c
-@@ -167,7 +167,7 @@ agent_listener_shared(const char *parent_dir, pid_t pid, const char *tag,
- 	mode_t prev_mask;
- 
- 	*pathp = *dirp = NULL;
--	xasprintf(&dir, "%s/ssh-XXXXXXXXXXXX", parent_dir);
-+	xasprintf(&dir, "%s/ssh-XXXXXX", parent_dir);
- 	if (mkdtemp(dir) == NULL) {
- 		error_f("failed to create temporary directory "
- 		    "in \"%s\": %s", dir, strerror(errno));
-@@ -210,7 +210,7 @@ agent_listener_user(const char *dir, pid_t pid, const char *tag,
- 
- 	if ((hostnamehash = hostname_hash(SOCKET_HOSTNAME_HASHLEN)) == NULL)
- 		return -1;
--	xasprintf(&path, "%s/s.%s.%s.%lld.XXXXXXXXXX",
-+	xasprintf(&path, "%s/s.%s.%s.%lld.XXXXXX",
- 	    dir, hostnamehash, tag, (long long)pid);
- 	if (mkdir_path(dir, 0700) != 0) {
- 		error_f("failed to create agent socket parent directory");
 diff --git a/moduli.c b/moduli.c
 index e8ef9633..8f3a1743 100644
 --- a/moduli.c
@@ -65,7 +65,7 @@ index e8ef9633..8f3a1743 100644
  		logit("write_checkpoint: temp pathname too long");
  		return;
 diff --git a/session.c b/session.c
-index 3bd07846..e49a69ec 100644
+index 38b12a13..4397f4b4 100644
 --- a/session.c
 +++ b/session.c
 @@ -250,7 +250,7 @@ prepare_auth_info_file(struct passwd *pw, struct sshbuf *info)
@@ -78,10 +78,10 @@ index 3bd07846..e49a69ec 100644
  		error_f("mkstemp: %s", strerror(errno));
  		goto out;
 diff --git a/ssh-keygen.c b/ssh-keygen.c
-index 04049340..2faea80f 100644
+index 42f29fbb..7609da31 100644
 --- a/ssh-keygen.c
 +++ b/ssh-keygen.c
-@@ -1076,9 +1076,9 @@ do_gen_all_hostkeys(struct passwd *pw)
+@@ -1100,9 +1100,9 @@ do_gen_all_hostkeys(struct passwd *pw)
  		 * Private key doesn't exist or is invalid; proceed with
  		 * key generation.
  		 */
@@ -93,12 +93,21 @@ index 04049340..2faea80f 100644
  		    identity_file, key_types[i].path);
  		xasprintf(&pub_file, "%s%s.pub",
  		    identity_file, key_types[i].path);
-@@ -1314,7 +1314,7 @@ do_known_hosts(struct passwd *pw, const char *name, int find_host,
- 	 */
- 	if (!find_host && (hash_hosts || delete_host)) {
- 		if (strlcpy(tmp, identity_file, sizeof(tmp)) >= sizeof(tmp) ||
+@@ -1371,7 +1371,7 @@ do_known_hosts(struct passwd *pw, const char *name, int find_host,
+ 
+ 	if (inplace) {
+ 		if (strlcpy(tmp, file, sizeof(tmp)) >= sizeof(tmp) ||
 -		    strlcat(tmp, ".XXXXXXXXXX", sizeof(tmp)) >= sizeof(tmp) ||
 +		    strlcat(tmp, ".XXXXXX", sizeof(tmp)) >= sizeof(tmp) ||
- 		    strlcpy(old, identity_file, sizeof(old)) >= sizeof(old) ||
+ 		    strlcpy(old, file, sizeof(old)) >= sizeof(old) ||
  		    strlcat(old, ".old", sizeof(old)) >= sizeof(old))
  			fatal("known_hosts path too long");
+@@ -2590,7 +2590,7 @@ write_krl(const char *path, struct sshbuf *kbuf)
+ 		umask(mode);
+ 		mode = 0644 & ~mode;
+ 	}
+-	xasprintf(&tmp, "%s.XXXXXXXXXX", path);
++	xasprintf(&tmp, "%s.XXXXXX", path);
+ 	if ((fd = mkstemp(tmp)) == -1)
+ 		fatal("Cannot create temporary file for KRL \"%s\": %s",
+ 		    path, strerror(errno));
