@@ -1,13 +1,13 @@
 check() {
   url https://github.com/vim/vim/tags
-  match version '9.2.15??' 'v([0-9.]+)\.tar'
+  match version '9.2.16??' 'v([0-9.]+)\.tar'
 }
 
 prepare() {
-  unpack vim-9.2.1509.tar.gz \
-    https://github.com/vim/vim/archive/refs/tags/v9.2.1509.tar.gz
+  unpack vim-9.2.1611.tar.gz \
+    https://github.com/vim/vim/archive/refs/tags/v9.2.1611.tar.gz
   apply paths.diff
-  tree ae9977c6e0882c21db8b4bed15374156bba03b6328bf892d57fb1f6b1c29db59
+  tree 344f9ba77ee2cac290e580347ded9f265e50cf9b90cdc49d4dab472704a8f901
 }
 
 build() {
