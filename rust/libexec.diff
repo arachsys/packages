@@ -12,10 +12,10 @@ index fcec091f..92cf2914 100644
                  lib_dir = "{}/lib".format(bin_root)
                  rustlib_bin_dir = "{}/rustlib/{}/bin".format(lib_dir, self.build)
 diff --git a/src/bootstrap/src/core/build_steps/dist.rs b/src/bootstrap/src/core/build_steps/dist.rs
-index 954e5454..eee081ca 100644
+index b3a6817b..60cc088f 100644
 --- a/src/bootstrap/src/core/build_steps/dist.rs
 +++ b/src/bootstrap/src/core/build_steps/dist.rs
-@@ -573,7 +573,7 @@ impl CommandLineStep for Rustc {
+@@ -574,7 +574,7 @@ impl CommandLineStep for Rustc {
                  tool::RustAnalyzerProcMacroSrv::from_compilers(compilers),
                  builder.kind,
              ) {

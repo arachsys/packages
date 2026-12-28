@@ -19,7 +19,7 @@ index 39037132..d9dbec5d 100644
      new(&[
          (LinkOutputKind::DynamicNoPicExe, &["crtend.o", "crtn.o"]),
 diff --git a/src/bootstrap/src/core/build_steps/compile.rs b/src/bootstrap/src/core/build_steps/compile.rs
-index b1157ef3..23d3cf6a 100644
+index 3021f52d..4de90075 100644
 --- a/src/bootstrap/src/core/build_steps/compile.rs
 +++ b/src/bootstrap/src/core/build_steps/compile.rs
 @@ -383,54 +383,7 @@ fn copy_self_contained_objects(
@@ -79,10 +79,10 @@ index b1157ef3..23d3cf6a 100644
              panic!(
                  "Target {:?} does not have a \"wasi-root\" key in bootstrap.toml \
 diff --git a/src/bootstrap/src/core/sanity.rs b/src/bootstrap/src/core/sanity.rs
-index 6983030f..ed0208a2 100644
+index ac44a4df..52495ba4 100644
 --- a/src/bootstrap/src/core/sanity.rs
 +++ b/src/bootstrap/src/core/sanity.rs
-@@ -349,22 +349,6 @@ than building it.
+@@ -350,22 +350,6 @@ than building it.
              continue;
          }
  

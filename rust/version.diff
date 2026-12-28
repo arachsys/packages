@@ -1,5 +1,5 @@
 diff --git a/src/bootstrap/src/core/session.rs b/src/bootstrap/src/core/session.rs
-index 4ad04df7..881e3f8a 100644
+index df6c8b39..dcef333d 100644
 --- a/src/bootstrap/src/core/session.rs
 +++ b/src/bootstrap/src/core/session.rs
 @@ -364,7 +364,7 @@ impl Session {
