@@ -4,8 +4,8 @@ check() {
 }
 
 prepare() {
-  unpack kakoune-2026.12.26.tar.gz \
-    https://github.com/mawww/kakoune/archive/6e866c30.tar.gz
+  unpack kakoune-2026.12.30.tar.gz \
+    https://github.com/mawww/kakoune/archive/2191575a.tar.gz
   apply finaleol.diff
   apply getenv.diff
   apply init.diff
@@ -17,7 +17,7 @@ prepare() {
   apply tabs.diff
   apply windowing.diff
   find -xtype l -delete
-  tree 5439657b73e9a12fa3ea4ce509b9fd1e28e839a15672d3722489d3562cc4c7a5
+  tree e1bbd914b828b402ed4425a7fc660c81abc2e2711e7a918f50f092d3ee495aa9
 }
 
 build() {
@@ -29,7 +29,7 @@ build() {
     fi
   fi
 
-  make install DESTDIR=/dst PREFIX= version=2026.12.26 $LIBS
+  make install DESTDIR=/dst PREFIX= version=2026.12.30 $LIBS
   find /dst/lib/kak/{colors,kakrc,rc} -type f | while read FILE; do
     sed -E -e 's/rgb:[[:xdigit:]]{2}{3,4}/\L&/g' -e '/^\s*#/d' \
         -e "s/^(([^'\"#]*|'[^']*'|\"([^\"\\]|\\\\.)*\")*)\\s+#\\s.*/\\1/" \
