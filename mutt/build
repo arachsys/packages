@@ -2,13 +2,13 @@ require lmdb perl
 
 check() {
   url https://gitlab.com/muttmua/mutt/-/tags
-  match version 2.5.0 'mutt-([0-9.]+) signed'
+  match version 2.5.1 'mutt-([0-9.]+) signed'
 }
 
 prepare() {
-  unpack https://ftp.osuosl.org/pub/mutt/mutt-2.5.0.tar.gz
+  unpack https://ftp.osuosl.org/pub/mutt/mutt-2.5.1.tar.gz
   apply paths.diff
-  tree 254a22cee5d5db3d8f7ab07c3b8f825a1d8bd49fdb84d78ce88633d6d53a0661
+  tree 045fcec8bd32d9ca48d59b0b8ff0a74ece5f619b6cd5b5b7392e31aebff30279
 }
 
 build() {
